@@ -1,17 +1,14 @@
-import numpy as np 
-import pickle 
-import joblib
-import matplotlib
-import matplotlib.pyplot as plt
-import time 
-import pandas
 import os
-from flask import Flask ,request, jsonify,render_template 
+import pickle
 
+import numpy as np
+import pandas
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 print("Templates path:", app.template_folder)
 import pickle
+
 scale = pickle.load(open('encoder.pkl', 'rb'))
 model = pickle.load(open('model.pkl', 'rb'))
 
@@ -20,14 +17,14 @@ model = pickle.load(open('model.pkl', 'rb'))
 def home():
           return render_template("index.html", prediction_text=...)
 
-  
+
 @app.route('/predict',methods=["POST","GET"])
 def predict():
-        input_feature = [float(x) for x in request.form.values()] 
+        input_feature = [float(x) for x in request.form.values()]
         features_values= [np.array(input_feature)]
         names=[['holiday','temp','rain','snow','weather','year','mounth','day','hours','minutes','secounds']]
         data = pandas.DataFrame(features_values,columns=names)
-        
+
         # data = scale.fit_transfrom(data)
         date = pandas.DataFrame(data,columns = names)
         prediction = model.predict(data)
